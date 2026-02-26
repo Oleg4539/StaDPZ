@@ -1,8 +1,10 @@
-export default function StartPage() {
+export default function StartPage({ setPage }) {
   return (
     <div>
       <h2>Start Game</h2>
-      <button>Start</button>
+      <button onClick={() => setPage("game")}>
+        Start
+      </button>
     </div>
   );
 }

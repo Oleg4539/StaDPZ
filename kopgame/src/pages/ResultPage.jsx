@@ -1,9 +1,12 @@
-export default function ResultPage() {
+export default function ResultPage({ setPage }) {
   return (
     <div>
       <h2>Results</h2>
-      <p>Your score: 0</p>
-      <button>Play again</button>
+      <p>Game finished!</p>
+
+      <button onClick={() => setPage("start")}>
+        Play Again
+      </button>
     </div>
   );
 }
