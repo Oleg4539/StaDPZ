@@ -1,6 +1,6 @@
 export default function Layout({ children }) {
   return (
-    <div>
+    <div style={{ textAlign: "center" }}>
       <h1>🎮 Matching Emojis</h1>
       {children}
     </div>

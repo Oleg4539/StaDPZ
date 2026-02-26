@@ -1,11 +1,15 @@
 import EmojiCard from "./EmojiCard";
 
 export default function Board({ cards, flipCard }) {
+  const columns = cards.length
+    ? Math.ceil(Math.sqrt(cards.length))
+    : 1;
+
   return (
     <div
       className="board"
       style={{
-        gridTemplateColumns: `repeat(${Math.sqrt(cards.length)}, 80px)`
+        gridTemplateColumns: `repeat(${columns}, 80px)`
       }}
     >
       {cards.map((card) => (

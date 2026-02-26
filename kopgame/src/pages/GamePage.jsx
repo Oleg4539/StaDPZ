@@ -1,12 +1,17 @@
 import { useContext, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { GameSettingsContext } from "../context/GameSettingsContext";
 import { useGame } from "../hooks/useGame";
 import Board from "../components/Board";
 import Modal from "../components/Modal";
 
-export default function GamePage({ setPage }) {
+export default function GamePage() {
+  const { userId } = useParams();
+  const navigate = useNavigate();
   const { settings } = useContext(GameSettingsContext);
-  const { cards, moves, flipCard, startGame, isFinished } = useGame(settings);
+
+  const { cards, moves, flipCard, startGame, isFinished } =
+    useGame(settings);
 
   useEffect(() => {
     startGame();
@@ -14,7 +19,8 @@ export default function GamePage({ setPage }) {
 
   return (
     <div>
-      <h2>Moves: {moves}</h2>
+      <h2>User ID: {userId}</h2>
+      <h3>Moves: {moves}</h3>
 
       <Board cards={cards} flipCard={flipCard} />
 
@@ -22,7 +28,7 @@ export default function GamePage({ setPage }) {
         <Modal
           moves={moves}
           onRestart={startGame}
-          onNext={() => setPage("start")}
+          onNext={() => navigate(`/result/${userId}`)}
         />
       )}
     </div>

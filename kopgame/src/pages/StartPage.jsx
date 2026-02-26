@@ -3,19 +3,16 @@ import { GameSettingsContext } from "../context/GameSettingsContext";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
+import { useNavigate } from "react-router-dom";
 
 const schema = yup.object({
-  pairs: yup
-    .number()
-    .typeError("Must be a number")
-    .min(2, "Minimum 2 pairs")
-    .max(8, "Maximum 8 pairs")
-    .required(),
+  pairs: yup.number().min(2).max(8).required(),
   difficulty: yup.string().required(),
 });
 
-export default function StartPage({ setPage }) {
+export default function StartPage() {
   const { setSettings, settings } = useContext(GameSettingsContext);
+  const navigate = useNavigate();
 
   const {
     register,
@@ -28,7 +25,9 @@ export default function StartPage({ setPage }) {
 
   const onSubmit = (data) => {
     setSettings(data);
-    setPage("game");
+
+    const userId = Date.now(); // dynamic id
+    navigate(`/game/${userId}`);
   };
 
   return (

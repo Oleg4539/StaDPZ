@@ -114,9 +114,9 @@ select:focus {
 }
 
 .modal {
-  background: #2b2b45;
+  background: #aa5c37;
   padding: 30px;
-  border-radius: 12px;
+  border-radius: 14px;
   text-align: center;
   min-width: 250px;
 }
