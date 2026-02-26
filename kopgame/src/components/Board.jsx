@@ -2,7 +2,12 @@ import EmojiCard from "./EmojiCard";
 
 export default function Board({ cards, flipCard }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 80px)", gap: "10px" }}>
+    <div
+      className="board"
+      style={{
+        gridTemplateColumns: `repeat(${Math.sqrt(cards.length)}, 80px)`
+      }}
+    >
       {cards.map((card) => (
         <EmojiCard
           key={card.id}

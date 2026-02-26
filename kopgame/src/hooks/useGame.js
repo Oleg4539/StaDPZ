@@ -1,77 +1,80 @@
 import { useState, useEffect } from "react";
 
-export function useGame() {
+export function useGame(settings) {
   const [cards, setCards] = useState([]);
   const [moves, setMoves] = useState(0);
-  const [flippedCards, setFlippedCards] = useState([]);
+  const [flipped, setFlipped] = useState([]);
+  const [isFinished, setIsFinished] = useState(false);
 
-  function startGame() {
-    const emojis = ["😀","😀","🔥","🔥","👻","👻","🚀","🚀"];
+  function generateCards() {
+    const baseEmojis = ["😀","🔥","👻","🚀","🎃","🎮","🐱","🍕"];
 
-    const shuffled = [...emojis].sort(() => Math.random() - 0.5);
+    const selected = baseEmojis.slice(0, settings.pairs);
+    const duplicated = [...selected, ...selected];
 
-    const preparedCards = shuffled.map((emoji, index) => ({
-      id: index,
+    const shuffled = [...duplicated].sort(() => Math.random() - 0.5);
+
+    return shuffled.map((emoji, i) => ({
+      id: i,
       emoji,
       isFlipped: false,
       isMatched: false,
     }));
+  }
 
-    setCards(preparedCards);
+  function startGame() {
+    setCards(generateCards());
     setMoves(0);
-    setFlippedCards([]);
+    setFlipped([]);
+    setIsFinished(false);
   }
 
   function flipCard(id) {
-    if (flippedCards.length === 2) return;
+    if (flipped.length === 2) return;
 
-    const updatedCards = cards.map(card =>
-      card.id === id && !card.isFlipped && !card.isMatched
-        ? { ...card, isFlipped: true }
-        : card
+    const clicked = cards.find(c => c.id === id);
+    if (!clicked || clicked.isFlipped || clicked.isMatched) return;
+
+    const updated = cards.map(c =>
+      c.id === id ? { ...c, isFlipped: true } : c
     );
 
-    const flipped = updatedCards.find(card => card.id === id);
-    if (!flipped || flipped.isMatched) return;
-
-    setCards(updatedCards);
-    setFlippedCards([...flippedCards, flipped]);
+    setCards(updated);
+    setFlipped(prev => [...prev, clicked]);
   }
 
   useEffect(() => {
-    if (flippedCards.length === 2) {
-      setMoves(prev => prev + 1);
+    if (flipped.length === 2) {
+      setMoves(m => m + 1);
+      const [a, b] = flipped;
 
-      const [first, second] = flippedCards;
-
-      if (first.emoji === second.emoji) {
+      if (a.emoji === b.emoji) {
         setCards(prev =>
-          prev.map(card =>
-            card.emoji === first.emoji
-              ? { ...card, isMatched: true }
-              : card
+          prev.map(c =>
+            c.emoji === a.emoji ? { ...c, isMatched: true } : c
           )
         );
-        setFlippedCards([]);
+        setFlipped([]);
       } else {
         setTimeout(() => {
           setCards(prev =>
-            prev.map(card =>
-              card.id === first.id || card.id === second.id
-                ? { ...card, isFlipped: false }
-                : card
+            prev.map(c =>
+              c.id === a.id || c.id === b.id
+                ? { ...c, isFlipped: false }
+                : c
             )
           );
-          setFlippedCards([]);
-        }, 800);
+          setFlipped([]);
+        }, settings.difficulty === "hard" ? 300 : 800);
       }
     }
-  }, [flippedCards]);
+  }, [flipped]);
 
-  return {
-    cards,
-    moves,
-    startGame,
-    flipCard,
-  };
+  useEffect(() => {
+    if (cards.length && cards.every(c => c.isMatched)) {
+      setIsFinished(true);
+    }
+  }, [cards]);
+
+  return { cards, moves, flipCard, startGame, isFinished };
 }
