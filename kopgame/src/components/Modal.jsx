@@ -1,3 +1,13 @@
+/**
+ * Reusable modal dialog component.
+ * @param {Object} props
+ * @param {boolean} props.isOpen - Controls modal visibility.
+ * @param {React.ReactNode} props.children - Modal content.
+ * @returns {JSX.Element | null}
+ */
+
+
+
 import { createPortal } from "react-dom";
 
 export default function Modal({ moves, onRestart, onNext }) {

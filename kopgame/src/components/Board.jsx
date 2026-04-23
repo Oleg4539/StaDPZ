@@ -1,3 +1,11 @@
+/**
+ * Renders the main game board with emoji cards.
+ * @param {Object} props
+ * @returns {JSX.Element}
+ */
+
+
+
 import EmojiCard from "./EmojiCard";
 
 export default function Board({ cards, flipCard }) {
